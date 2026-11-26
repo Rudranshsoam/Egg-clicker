@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>The Golden Egg — Infinite Arsenal</title>
+<style>
+:root{--gold:#ffd66b;--gold2:#b97919;--panel:#241b10;--muted:#bda77a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff7df}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#60451a 0,#211809 52%,#0d0a06 100%);overflow-x:hidden}
+.wrap{width:min(1120px,100%);margin:auto;padding:22px 18px 34px;text-align:center}
+.kicker{font-size:10px;letter-spacing:.38em;font-weight:900;color:#d8aa4f}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:.07em;margin:6px 0 3px;font-weight:950;text-shadow:0 4px 24px #0008}
+.subtitle{color:#cbb98f;font-size:13px;margin-bottom:13px}
+.stats-top{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;width:min(980px,100%);margin:0 auto 8px}
+.stat{background:#ffffff0b;border:1px solid #d7ad5b38;border-radius:13px;padding:10px 8px}
+.stat span{display:block;color:#bca77b;font-size:9px;letter-spacing:.15em;font-weight:850}
+.stat b{display:block;color:#ffdf87;font-size:clamp(17px,2.8vw,24px);font-variant-numeric:tabular-nums}
+.game-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(310px,420px);gap:18px;align-items:start;width:min(1000px,100%);margin:0 auto}
+.left{min-width:0}
+.arena{position:relative;margin:0 auto;width:min(430px,100%);height:330px;display:grid;place-items:center}
+.aura{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#ffd45c35 0,#f5a62312 48%,transparent 70%);filter:blur(5px);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.13);opacity:.7}}
+.egg-button{position:relative;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;outline:none;filter:drop-shadow(0 25px 22px #0009);transition:transform .08s}
+.egg-button:active{transform:scale(.96)}
+.egg{width:215px;height:278px;display:block;position:relative}
+.egg svg{width:100%;height:100%;overflow:visible}
+.egg.shaking{animation:eggShake .43s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes eggShake{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-8px) rotate(-3deg)}30%{transform:translateX(8px) rotate(3deg)}45%{transform:translateX(-6px) rotate(-2deg)}60%{transform:translateX(6px) rotate(2deg)}75%{transform:translateX(-3px)}}
+.shine{position:absolute;top:65px;left:73px;width:22px;height:76px;border-radius:50%;background:#fff8d8;opacity:.48;transform:rotate(17deg);filter:blur(2px);pointer-events:none}
+.hit-marker{position:absolute;width:36px;height:36px;z-index:4;border:2px solid currentColor;border-radius:50%;color:#fff0a4;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:linear-gradient(currentColor,currentColor) center/2px 42px no-repeat,linear-gradient(90deg,currentColor,currentColor) center/42px 2px no-repeat;box-shadow:0 0 12px currentColor;animation:hitFlash .62s ease-out forwards}
+.hit-marker.critical{color:#ff3434;width:42px;height:42px;box-shadow:0 0 16px #ff2020,0 0 28px #ff202088}
+.hit-marker .crit-label{position:absolute;left:50%;top:-19px;transform:translateX(-50%);font-size:10px;line-height:1;white-space:nowrap;font-weight:1000;letter-spacing:.08em;color:#ff4242;text-shadow:0 1px 5px #000,0 0 9px #f00}
+@keyframes hitFlash{0%{opacity:0;scale:.55}18%{opacity:1;scale:1}75%{opacity:1;scale:1.05}100%{opacity:0;scale:1.35}}
+.tap-label{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;color:#f3d58e;font-weight:900;white-space:nowrap}
+.progress-card,.shop{background:#ffffff09;border:1px solid #d7ad5b38;border-radius:17px;padding:14px 15px;backdrop-filter:blur(8px)}
+.progress-card{width:min(520px,100%);margin:0 auto}
+.countline{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
+.count{font-size:clamp(21px,4vw,31px);font-weight:950;color:var(--gold);font-variant-numeric:tabular-nums}
+.count small{font-size:10px;color:#d3c19a;font-weight:700;letter-spacing:.1em}
+.target{font-size:10px;color:#c9b78e;letter-spacing:.1em}
+.track{height:11px;border-radius:20px;background:#100c06;overflow:hidden;border:1px solid #6e501f}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#a9650c,#ffcf58,#fff0a8);border-radius:20px;box-shadow:0 0 18px #ffc44d88;transition:width .12s}
+.percent{margin-top:7px;font-size:10px;color:#d5c398;letter-spacing:.12em}
+.message{min-height:36px;margin:9px 0 2px;color:#f1d99e;font-size:12px;line-height:1.5}
+.shop{min-width:0;text-align:left}
+.shop-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.shop-head h2{margin:0;color:#f2d28e;font-size:13px;letter-spacing:.17em}
+.shop-head span{font-size:10px;color:#a99670;white-space:nowrap}
+.shop-note{font-size:10px;color:#a99670;margin:-5px 0 11px;line-height:1.45}
+.weapons{display:grid;grid-template-columns:1fr;gap:8px;max-height:590px;overflow:auto;padding-right:3px}
+.weapon{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:9px;align-items:center;background:linear-gradient(145deg,#332719,#1b140c);border:1px solid #73552c;border-radius:12px;padding:9px}
+.weapon-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#ffdb8a12;font-size:24px}
+.weapon h3{font-size:12px;margin:0 0 2px;color:#ffe3a1}
+.weapon .desc{font-size:10px;color:#bca982;line-height:1.35}
+.weapon .owned{font-size:9px;color:#e4c27f;margin-top:3px}
+.weapon .buy{min-width:95px;border:1px solid #d6a94c;background:linear-gradient(180deg,#ffe28a,#d99a2e);color:#291904;padding:8px 7px;border-radius:8px;font-weight:950;font-size:10px;cursor:pointer}
+.weapon .buy:disabled{opacity:.38;filter:grayscale(.7);cursor:not-allowed}
+.weapon .cost{display:block;font-size:9px;font-weight:800;margin-top:2px}
+.controls{display:flex;justify-content:center;gap:10px;margin:13px auto 0}
+.btn{border:1px solid #80663a;background:#ffffff0c;color:#e9d8b1;padding:10px 22px;border-radius:999px;font-weight:950;font-size:10px;letter-spacing:.15em;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.note{font-size:10px;color:#93815c;margin-top:15px;line-height:1.6}
+.spark{position:fixed;width:5px;height:5px;border-radius:50%;background:#fff0a4;box-shadow:0 0 12px #ffd45b;pointer-events:none;animation:pop .7s ease-out forwards;z-index:4}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.overlay{position:fixed;inset:0;background:#080602e8;display:grid;place-items:center;padding:20px;z-index:5}
+.modal{width:min(440px,100%);padding:34px 26px;border-radius:24px;border:1px solid #c7963e;background:radial-gradient(circle at top,#513b19,#201608 70%);box-shadow:0 25px 90px #000b;text-align:center}
+.trophy{font-size:48px}.modal h2{font-size:clamp(28px,6vw,42px);margin:8px 0;color:#ffe18a}
+.modal p{color:#e2d0a7;line-height:1.7;font-size:14px}
+.hidden{display:none!important}
+@media(max-width:760px){.wrap{padding:16px 12px 26px}.game-layout{grid-template-columns:1fr;gap:10px}.arena{height:285px}.egg{width:185px;height:245px}.stats-top{grid-template-columns:repeat(2,1fr);gap:7px}.weapons{grid-template-columns:1fr 1fr;max-height:none}.weapon{grid-template-columns:34px minmax(0,1fr);gap:6px;padding:8px}.weapon-icon{width:32px;height:32px;font-size:20px}.weapon .buy{grid-column:1/-1;width:100%}.shop{padding:12px}.progress-card{padding:12px}}
+@media(max-width:390px){.weapons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="kicker">A TEST OF PATIENCE & POWER</div>
+ <h1>THE GOLDEN EGG</h1>
+ <div class="subtitle">Crack the mystery. Earn coins. Build an infinite arsenal.</div>
+ <section class="stats-top">
+  <div class="stat"><span>COINS</span><b id="coins">0</b></div>
+  <div class="stat"><span>TOTAL DAMAGE</span><b id="damage">0</b></div>
+  <div class="stat"><span>DAMAGE / HIT</span><b id="power">1</b></div>
+  <div class="stat"><span>WEAPONS OWNED</span><b id="ownedTotal">0</b></div>
+  <div class="stat"><span>CRIT CHANCE</span><b>10%</b></div>
+ </section>
+ <div class="game-layout">
+  <section class="left">
+   <section class="arena">
+    <div class="aura"></div>
+    <button class="egg-button" id="eggButton" aria-label="Hit the golden egg">
+     <span class="egg" id="eggVisual">
+      <svg viewBox="0 0 220 285" role="img" aria-label="A shiny golden egg with visible cracks">
+       <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a4"/><stop offset=".18" stop-color="#f7ce55"/><stop offset=".42" stop-color="#d99319"/><stop offset=".67" stop-color="#ffdf69"/><stop offset="1" stop-color="#9b5b0b"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+       <ellipse cx="110" cy="263" rx="72" ry="12" fill="#000" opacity=".45" filter="url(#shadow)"/>
+       <path d="M110 10 C65 10 29 91 29 161 C29 226 65 263 110 263 C155 263 191 226 191 161 C191 91 155 10 110 10Z" fill="url(#gold)" stroke="#ffe99a" stroke-width="2"/>
+       <path d="M110 14 C77 25 51 103 51 166 C51 213 72 244 98 256 C56 248 29 211 29 161 C29 91 65 10 110 10Z" fill="#fff1a3" opacity=".2"/>
+       <path d="M135 31 C165 71 177 128 169 176" fill="none" stroke="#fff4bf" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+       <path d="M67 198 Q110 218 153 198" fill="none" stroke="#9e620e" stroke-width="3" opacity=".35"/>
+       <path d="M72 77 Q86 52 99 47" fill="none" stroke="#fff7ce" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+       <g id="cracks" fill="none" stroke="#603005" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></g>
+       <g id="fineCracks" fill="none" stroke="#fff0a1" stroke-width="1.5" opacity=".9"></g>
+      </svg><span class="shine"></span>
+     </span>
+    </button>
+    <div class="tap-label">TAP / CLICK TO HIT</div>
+   </section>
+   <section class="progress-card">
+    <div class="countline"><div class="count"><span id="damageCount">0</span> <small>/ 100,000,000 HP</small></div><div class="target" id="progressLabel">BARE HANDS</div></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="percent" id="percent">0.00% CRACKED</div>
+   </section>
+   <div class="message" id="message">What could possibly be inside?</div>
+  </section>
+  <section class="shop">
+   <div class="shop-head"><h2>⚒️ INFINITE WEAPON SHOP</h2><span>BUY AGAIN & AGAIN</span></div>
+   <div class="shop-note">Each purchase permanently adds damage. Every weapon's price increases by 50% after each purchase. No ownership limit!</div>
+   <div class="weapons" id="weapons"></div>
+  </section>
+ </div>
+ <div class="controls"><button class="btn" id="restart">RESTART GAME</button></div>
+ <div class="note">Maximum 10 accepted hits per second · 10% chance to land a critical hit for 2× damage · Hits earn coins equal to damage dealt · Milestones shake the egg.</div>
+</main>
+<div class="overlay hidden" id="winOverlay"><div class="modal"><div class="trophy">🏆</div><div class="kicker">THE MYSTERY IS SOLVED</div><h2>YOU WON!</h2><p><strong>The lesson: Value time.</strong><br>You spent it cracking a golden egg. Time is precious — use it for things that truly matter.</p><button class="btn" id="playAgain">RESTART GAME</button></div></div>
+<script>
+(()=>{
+ const GOAL=100000000,CLICK_INTERVAL=100,PRICE_GROWTH=1.5;
+ const weapons=[
+  {id:'fist',name:'Strong Fist',icon:'✊',desc:'A stronger punch to start your arsenal.',power:1,baseCost:50,owned:0,cost:50},
+  {id:'hammer',name:'Hammer',icon:'🔨',desc:'A solid strike with serious impact.',power:5,baseCost:250,owned:0,cost:250},
+  {id:'knuckles',name:'Metal Knuckles',icon:'🥊',desc:'Hard metal, harder hits.',power:20,baseCost:1000,owned:0,cost:1000},
+  {id:'bat',name:'Steel Bat',icon:'🏏',desc:'Swing hard and spread the fractures.',power:60,baseCost:4500,owned:0,cost:4500},
+  {id:'mace',name:'War Mace',icon:'🔩',desc:'A brutal heavy-duty egg breaker.',power:180,baseCost:18000,owned:0,cost:18000},
+  {id:'drill',name:'Power Drill',icon:'🛠️',desc:'A relentless spinning point of damage.',power:500,baseCost:75000,owned:0,cost:75000},
+  {id:'laser',name:'Laser Blaster',icon:'🔫',desc:'Focused energy for enormous damage.',power:1500,baseCost:300000,owned:0,cost:300000},
+  {id:'gauntlet',name:'Titan Gauntlet',icon:'🦾',desc:'Legendary power in one mighty hit.',power:5000,baseCost:1500000,owned:0,cost:1500000},
+  {id:'meteor',name:'Meteor Crusher',icon:'☄️',desc:'A cosmic impact. Pricey, but devastating.',power:18000,baseCost:8000000,owned:0,cost:8000000}
+ ];
+ const milestones=[1000000,10000000,25000000,50000000,75000000,90000000,100000000];
+ let coins=0,damage=0,totalHits=0,won=false,lastAccepted=-Infinity;
+ const $=id=>document.getElementById(id),egg=$('eggButton'),eggVisual=$('eggVisual'),cracks=$('cracks'),fineCracks=$('fineCracks');
+ function power(){return 1+weapons.reduce((sum,w)=>sum+w.power*w.owned,0)}
+ function fmt(n){return Math.floor(n).toLocaleString('en-US')}
+ function renderShop(){
+  $('weapons').innerHTML=weapons.map(w=>`<article class="weapon">
+   <div class="weapon-icon">${w.icon}</div>
+   <div><h3>${w.name}</h3><div class="desc">+${fmt(w.power)} damage per hit</div><div class="owned">OWNED: ${fmt(w.owned)} · NEXT COST: ${fmt(w.cost)}</div></div>
+   <button class="buy" data-buy="${w.id}" ${coins<w.cost?'disabled':''}>BUY<span class="cost">${fmt(w.cost)} 🪙</span></button>
+  </article>`).join('');
+  $('weapons').querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>buyWeapon(btn.dataset.buy)));
+ }
+ function render(){
+  const p=Math.min(100,damage/GOAL*100);
+  $('coins').textContent=fmt(coins);$('damage').textContent=fmt(damage);$('power').textContent=fmt(power());
+  $('ownedTotal').textContent=fmt(weapons.reduce((s,w)=>s+w.owned,0));
+  $('damageCount').textContent=fmt(damage);$('progressLabel').textContent=power()+' DAMAGE / HIT';
+  $('fill').style.width=p+'%';$('percent').textContent=p.toFixed(2)+'% CRACKED';
+  const paths=[
+   'M110 25 L101 51 L116 67 L103 89',
+   'M110 25 L101 51 L116 67 L103 89 L124 108 L108 129',
+   'M110 25 L101 51 L116 67 L103 89 L124 108 L108 129 L126 151 L108 171',
+   'M110 25 L101 51 L116 67 L103 89 L124 108 L108 129 L126 151 L108 171 L124 192 L107 214',
+   'M110 25 L101 51 L116 67 L103 89 L124 108 L108 129 L126 151 L108 171 L124 192 L107 214 L116 246',
+   'M110 25 L101 51 L116 67 L103 89 L124 108 L108 129 L126 151 L108 171 L124 192 L107 214 L116 246 M103 89 L78 102 L65 91 M108 129 L83 144 L69 133 M126 151 L151 163 L165 151 M124 192 L149 207 L160 197',
+   'M50 128 L69 139 L78 160 L62 178 M160 88 L145 103 L151 122 L174 132 M82 220 L98 206 L111 217 L130 205 L148 222'
+  ];
+  const stage=Math.min(paths.length,Math.max(0,Math.ceil(p/14.3)));
+  cracks.innerHTML=paths.slice(0,stage).map(d=>`<path d="${d}"/>`).join('');
+  fineCracks.innerHTML=p>=35?'<path d="M65 91 L78 102 L72 119 M151 122 L139 138 L151 163 M83 144 L96 158 L89 177 M145 207 L132 190"/>':'';
+  if(p>=100){win();return}
+  if(p>=75)$('message').textContent='The shell is almost broken. One final push!';
+  else if(p>=50)$('message').textContent='The golden shell is splitting. Keep hitting!';
+  else if(p>=20)$('message').textContent='The cracks are spreading across the egg…';
+  else if(p>0)$('message').textContent='A tiny fracture appears. Keep going!';
+  renderShop();
+ }
+ function shakeEgg(){
+  eggVisual.classList.remove('shaking');void eggVisual.offsetWidth;eggVisual.classList.add('shaking');
+  if(navigator.vibrate)navigator.vibrate([45,35,65]);
+  setTimeout(()=>eggVisual.classList.remove('shaking'),460);
+ }
+ function burst(){
+  const r=egg.getBoundingClientRect();
+  for(let i=0;i<9;i++){const s=document.createElement('i');s.className='spark';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';const a=Math.random()*Math.PI*2,d=35+Math.random()*85;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),750)}
+ }
+ function checkMilestones(previous){
+  const reached=milestones.find(m=>previous<m&&damage>=m);
+  if(reached){shakeEgg();burst();$('message').textContent=`MILESTONE: ${fmt(reached)} damage! The egg shudders…`;}
+ }
+ function showHitMarker(event,critical){
+  const rect=eggVisual.getBoundingClientRect();
+  let x=rect.width/2,y=rect.height/2;
+  if(event&&typeof event.clientX==='number'&&typeof event.clientY==='number'){
+   x=Math.max(8,Math.min(rect.width-8,event.clientX-rect.left));
+   y=Math.max(8,Math.min(rect.height-8,event.clientY-rect.top));
+  }
+  const marker=document.createElement('span');marker.className='hit-marker'+(critical?' critical':'');
+  marker.style.left=x+'px';marker.style.top=y+'px';
+  if(critical){const label=document.createElement('span');label.className='crit-label';label.textContent='CRIT ×2';marker.appendChild(label)}
+  eggVisual.appendChild(marker);setTimeout(()=>marker.remove(),680);
+ }
+ function hitEgg(event){
+  if(won)return;
+  const now=performance.now();if(now-lastAccepted<CLICK_INTERVAL)return;
+  lastAccepted=now;const old=damage;const hitPower=power();
+  const critical=Math.random()<0.10;
+  const dealt=hitPower*(critical?2:1);
+  showHitMarker(event,critical);
+  totalHits++;damage=Math.min(GOAL,damage+dealt);coins+=dealt;
+  if(critical)$('message').textContent=`CRITICAL HIT! ${fmt(dealt)} damage — DOUBLE DAMAGE!`;
+  checkMilestones(old);if(totalHits%100===0)burst();render();
+ }
+ function buyWeapon(id){
+  if(won)return;const w=weapons.find(x=>x.id===id);if(!w||coins<w.cost)return;
+  coins-=w.cost;w.owned++;w.cost=Math.ceil(w.baseCost*Math.pow(PRICE_GROWTH,w.owned));
+  $('message').textContent=`${w.name} purchased! +${fmt(w.power)} permanent damage per hit.`;
+  render();
+ }
+ function win(){
+  if(won)return;won=true;damage=GOAL;$('fill').style.width='100%';$('percent').textContent='100.00% CRACKED';$('message').textContent='The golden egg has opened!';$('winOverlay').classList.remove('hidden');shakeEgg();if(navigator.vibrate)navigator.vibrate([100,50,100,50,180]);
+ }
+ function restart(){
+  coins=0;damage=0;totalHits=0;won=false;lastAccepted=-Infinity;
+  weapons.forEach(w=>{w.owned=0;w.cost=w.baseCost});
+  $('winOverlay').classList.add('hidden');$('message').textContent='What could possibly be inside?';render();
+ }
+ egg.addEventListener('click',hitEgg);$('restart').addEventListener('click',restart);$('playAgain').addEventListener('click',restart);render();
+})();
+</script>
+</body></html>
